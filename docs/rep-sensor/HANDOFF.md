@@ -11,8 +11,10 @@ Bitte zuerst komplett lesen; Entscheidungen hier sind mit Philipp abgestimmt.
   Stand: 46 von 60 Gym-Sätzen exakt, 59 höchstens 1 daneben (≈ 98–99 % der Reps richtig).
 - **Automatik-Modus** ("Dashcam", Start ohne Tipp): **AUTOMATIK.md**.
 - **Was gespeichert wird**: **SPEICHERN.md**.
-- **VBT, Ideen, Recherche, Selbststudie**: **VBT_STUDIE.md**.
+- **Weg zum Pull Request ans Original (nur die Zählung)**: **PULL_REQUEST.md**.
+- **VBT, Ideen, Recherche, Selbststudie** (getrennt davon, Ergebnis offen): **VBT_STUDIE.md**.
 - Regel für jede Änderung am Zähler: Replay aller beschrifteten Gym-Aufnahmen
+  (`node docs/rep-sensor/replay.mjs`)
   (`docs/rep-sensor/data/raw/<Tag>/`, lokal, nicht im Repo), Profil nur aus früheren Sätzen;
   nur übernehmen, wenn mindestens gleich gut. Nichts auf denselben Daten überanpassen.
 - Gym-Aufnahmen (auch von Freunden) und die Sensor-Logger-ZIP nie committen.

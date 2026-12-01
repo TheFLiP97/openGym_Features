@@ -25,8 +25,24 @@ describe('motion profile', () => {
     for (let i = 0; i < 20; i++) p = learn(p, { lift: 0.3, gap: 2, shape: sine })
     expect(p.lift).toBeCloseTo(0.3, 2)                   // long after: the new value
     const before = p.lift
+    p = learn(p, { lift: 0.36, gap: 2, shape: sine })
+    expect(p.lift).toBeCloseTo(before + (0.36 - before) / KEEP, 3)  // one more set moves it by 1/KEEP
+  })
+
+  it('ignores one odd set in a profile of several, and starts over when the next is odd too', () => {
+    let p = learn(null, { lift: 0.4, gap: 2, shape: sine })
+    for (let i = 0; i < 4; i++) p = learn(p, { lift: 0.4, gap: 2, shape: sine })
+    const settled = p
+    p = learn(p, { lift: 0.8, gap: 2, shape: sine })               // the phone lay on another stack
+    expect(p.lift).toBe(settled.lift)
+    expect(p.n).toBe(settled.n)
+    p = learn(p, { lift: 0.4, gap: 2, shape: sine })                // back to normal: learns on
+    expect(p.n).toBe(settled.n + 1)
+    expect(p.off).toBeUndefined()
     p = learn(p, { lift: 0.8, gap: 2, shape: sine })
-    expect(p.lift).toBeCloseTo(before + (0.8 - before) / KEEP, 3)   // one odd set moves it by 1/KEEP
+    p = learn(p, { lift: 0.8, gap: 2, shape: sine })                // twice in a row: changed for good
+    expect(p.n).toBe(1)
+    expect(p.lift).toBeCloseTo(0.8, 3)
   })
 
   it('keeps the shape scaled to mean 0 and spread 1', () => {
@@ -35,6 +51,16 @@ describe('motion profile', () => {
     const sd = Math.sqrt(p.shape.reduce((s, x) => s + (x - m) ** 2, 0) / 60)
     expect(m).toBeCloseTo(0, 2)
     expect(sd).toBeCloseTo(1, 2)
+  })
+
+  it('starts over from a set that lifts far more or less than the profile, instead of mixing', () => {
+    let p = learn(null, { lift: 0.22, gap: 1.7, shape: sine })     // a set learned wrong
+    p = learn(p, { lift: 0.41, gap: 2.0, shape: sine })            // the real thing
+    expect(p.n).toBe(1)
+    expect(p.lift).toBeCloseTo(0.41, 3)
+    p = learn(p, { lift: 0.44, gap: 2.1, shape: sine })            // within the band: mixed as always
+    expect(p.n).toBe(2)
+    expect(p.lift).toBeCloseTo(0.425, 3)
   })
 
   it('learns nothing from a set without a summary', () => {

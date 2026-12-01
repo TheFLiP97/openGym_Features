@@ -1,7 +1,14 @@
 # Rep-Sensor – VBT und Selbststudie (Ideen, Recherche, Datensammlung)
 
-Stand: 2026-11-05. Noch nichts davon gebaut; hier wird gesammelt, damit nichts verloren geht.
+Stand: 2026-11-06. Noch nichts davon gebaut; hier wird gesammelt, damit nichts verloren geht.
 Der Rep-Zähler wird dafür nicht angefasst (Regel: nichts verschlechtern, siehe STUFE1_PLAN.md).
+
+**Eine eigene Sache, getrennt von der Rep-Zählung** (PULL_REQUEST.md): Die Zählung soll als Pull
+Request ans Original gehen, die Studie nicht. Sie braucht viel mehr Tests und Daten, und das
+Ergebnis ist bewusst offen: RIR-Schätzung, Hinweise, automatische Progression oder etwas anderes
+zeigen erst die Daten. Es muss auch nicht die mittlere Geschwindigkeit sein, die bestehende
+Produkte verwenden; vielleicht gibt es einen besseren Weg. Später können weitere Personen über
+die NAS Daten beisteuern.
 
 ## Leitgedanken (Philipp)
 

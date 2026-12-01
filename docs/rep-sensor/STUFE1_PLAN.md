@@ -612,3 +612,185 @@ Ende 44/60); schwere letzte Rep (Scott-Curl 9 → 8).
   (Form am Rand knapp) markiert 37–52 von 60 Sätzen, viel zu oft; braucht ein schärferes Maß.
 - Schlusspunkt fürs Zählen (vereinbart): ab dem 08.11. zwei Trainings ohne Änderung am Zähler
   messen; ≥ 80 % Sätze exakt und fast alle ±1 → Zählen fertig.
+
+## Stand 2026-11-08: vierter Gym-Tag (14 Sätze, erster Tag im Automatik-Modus)
+
+Am Gerät: 11/14 exakt, alle ±1. Alle drei Fehler beim Rudern mit weitem Griff am Kabelzug
+(13→14, 12→11, 15→16); Beinstrecker, Schrägbank-Presse und Reverse Fly alle exakt. Philipp: Start
+und Stopp gefallen, Stopp gern eine halbe bis eine Sekunde schneller.
+
+Gesamt-Replay jetzt 74 Sätze: 57 exakt, 73 ±1 (Profil aus früheren Sätzen).
+
+Rudern breit: das Hinsetzen und Griff ziehen ist eine große Bewegung (56–63 cm, ~4 s, typischer
+Hub ~45 cm), am Ende oft eine größere Ablass-Bewegung (54–56 cm). Beide liegen knapp an der
+oberen Band-Grenze (1,4 × Hub). Engere Grenze geprüft und verworfen: 1,3 → 54/74, 1,25 → 52/74,
+1,2 → 46/74 (schlechter für alle anderen). Rudern bleibt vorerst so (nicht auf eine Übung anpassen).
+
+Geändert: Automatik-Modus stoppt vorläufig nach 2,5 s statt 3 s Ruhe (etwa eine halbe Sekunde
+schneller). Replay: vorläufiger Stopp mitten im Satz 3 statt 2 von 74 Fällen; die späte Rep wird in
+den 12 s danach ohnehin dazugezählt. 2 s verworfen (4 Fälle, darunter ein schwerer Preacher-Satz).
+Knopf-Modus bleibt bei 3 s (kein Nachmessen).
+
+## Stand 2026-11-12: fünfter Gym-Tag (18 Sätze, Automatik) – Schlusspunkt erreicht
+
+Am Gerät: 15/18 exakt, alle ±1. Fehler: Brustpresse 70 kg (10 → 11) und beide Scott-Curl-Sätze
+(12 → 13, 7 → 8). Philipp: "SEHR zufrieden".
+
+**Schlusspunkt (vereinbart 05.11.):** zwei Trainings ohne Änderung am Zähler: 08.11. 11/14,
+12.11. 15/18 = **26 von 32 exakt (81 %), 32 von 32 höchstens 1 daneben.** Ziel (≥ 80 %, fast alle
+±1) erreicht. Das Zählen gilt damit als fertig für den Pull Request (PULL_REQUEST.md); weitere
+Verbesserungen nur noch klein und replay-geprüft.
+
+Gesamt-Replay 92 Sätze: 71 exakt, 91 ±1.
+
+Fehlerbild der drei Sätze: die **Einstiegs-Bewegung** wird als erste Rep gezählt (Scott-Curl:
+Gewicht in die Startposition bringen, 33–34 cm statt ~24 cm, 4–5 s statt ~1,8 s, danach eine
+Pause von 1,6–2 Takten; Brustpresse: Hebel herausdrücken, 4,3 s). Form (≥ 0,7) und Hub (im Band)
+reichen nicht, um sie zu verwerfen.
+Geprüft und **nicht** übernommen: "erste Bewegung fliegt raus, wenn sie deutlich länger dauert als
+eine Rep und nicht im Takt folgt". Ergebnis je nach Schwelle 72–75 statt 71 von 92, aber der
+Gewinn liegt fast nur auf dem heutigen Tag (14 → 17), Tag 1 verliert einen Satz, und das Ergebnis
+hängt stark an den Schwellen. Das ist Überanpassung; als Kandidat notiert, mit mehr Daten (und
+anderen Personen) neu prüfen.
+
+## Stand 2026-11-13: sechster Gym-Tag (17 Sätze, Beine, Automatik)
+
+Am Gerät: 13/17 exakt, alle ±1 (Hüftabduktion 21 → 20, Hüftadduktion 20 → 21, Beinpresse 12 → 11,
+Wadenheben 15 → 14, der letzte bei RIR 0,5). Alle Fehler am Rand: Einstieg/erste Rep oder die
+schwere letzte Rep. Der Zähler ist seit dem 05.11. unverändert: drei Messtage 08./12./13.11.
+zusammen **39 von 49 exakt (80 %), 49 von 49 höchstens 1 daneben.**
+
+Nachspielen jetzt mit `docs/rep-sensor/replay.mjs` (im Repo, die Aufnahmen bleiben lokal): spielt
+Automatik-Tage mit vorläufigem Stopp + Nachmessen nach, wie am Handy. Vorher rechneten die
+Skripte alles im Knopf-Modus; bei einer Beinpresse mit langer Pause nach der ersten Bewegung gab
+das 1 statt 12 (am Handy richtig 12, weil die Automatik weitermisst). Gesamt: **84 von 109
+exakt, 108 von 109 ±1.** Der Gym-Test in `rep-detector.test.js` rechnet im Knopf-Modus und
+enthält deshalb den 13.11. nicht.
+
+Philipp pausiert die Entwicklung (andere Prioritäten), nimmt aber weiter auf. Andere Personen
+zum Testen hat er noch nicht gefunden.
+
+## Stand 2026-11-17: siebter Gym-Tag, Profil-Absicherung, Auswertung der neuen Version
+
+Daten: Test_7 enthielt die 17 Aufnahmen vom 13.11. noch einmal (doppelt exportiert); aus Test_7
+entfernt, dort bleibt nur der 17.11. (16 Sätze). Am Handy: 14/16 exakt (Rudern eng 16:10: 2 statt
+10, Trizeps 11 statt 12).
+
+**Gefundenes Risiko:** der Satz Rudern eng 16:10 bewegte den Stapel nur ~22 cm statt ~41 cm
+(Philipp bestätigt: er machte Seitheben, in der App war Rudern eng offen). Am Handy nicht gelernt (2 statt 10 ist
+zu weit weg). Wäre er "fast richtig" gezählt worden, hätte das Profil 22 cm gelernt, und **alle
+folgenden Sätze wären mit 0 gezählt worden** (41 cm liegt außerhalb des Bands). Behoben:
+- `rep-detector.js` `fits()`: passt der typische Hub eines Satzes nicht ins Band des Profils,
+  zählt der Satz für sich, wie ein erster Satz (ab drei Bewegungen geprüft).
+- `motion-profile.js` `learn()`: ein Satz außerhalb des Bands wird nicht hineingemischt. Ein Profil
+  aus nur einem Satz fängt neu an; eines aus mehreren ignoriert einen seltsamen Satz (`off`) und
+  fängt erst neu an, wenn der nächste auch nicht passt (andere Maschine, Handy anders).
+- Replay aller 125 Sätze: 93 → **97 exakt, 120 → 124 ±1**, Abweichung 77 → 29; Tage 1–6 unverändert.
+
+**Auswertung nur der aktuellen Version (Automatik, 08.–17.11., 65 Sätze):** 51 exakt (78 %), keine
+Ausreißer mehr über ±1. Fehler fast nur an den Rändern, ohne eine einzelne Hauptursache:
+letzte Rep verworfen 4, erste Rep verworfen 3, Einstieg mitgezählt 2, Anfang oder Ende 3, Ablassen
+mitgezählt 1, unklar 1. Pro Übung: immer exakt Beinstrecker, Schrägbank-Presse, Reverse Fly,
+Beinbeuger, Hüftabduktion, Seitheben; am schwächsten Rudern breit (1/4), Scott-Curl (2/4),
+Beinpresse (2/4), alle drei mit einer großen Einstiegs-Bewegung (Hinsetzen/Griff, Gewicht in
+Startposition, Hebel lösen).
+Einzelne Schwellen geprüft (SHAPE_END 0,2–0,5, SHAPE_START 0,6/0,8, Band bis 1,5, BEAT 1,4): alle
+schlechter (92–96 von 125). Die Werte sind ein ausgewogener Kompromiss; weiter kommt man nur mit
+einem neuen Merkmal. Kandidat für später: **pro Übung lernen, wie die Einstiegs-Bewegung aussieht**
+(Hub, Dauer, Pause danach; das `edge` aus SPEICHERN.md) und eine erste Bewegung, die dazu passt,
+verwerfen. Braucht mehr Sätze pro Übung.
+
+Nachtrag 17.11., Frage von Philipp: hängen Fehler an erster/letzter Rep davon ab, wie die Übung
+beginnt? **Ja, bei Übungen, die oben beginnen** (Beinpresse: herausheben, Stapel oben halten,
+Reps runter-hoch, am Ende oben halten und ablassen). Der Zähler schneidet jede Bewegung von
+unterem Umkehrpunkt zu unterem Umkehrpunkt aus. Bei Übungen, die unten beginnen (Beinstrecker),
+ist das genau eine Rep. Bei Übungen, die oben beginnen, enthält die erste und die letzte
+Bewegung das Halten oben; ihre Form passt schlecht, sie fallen am Rand heraus (Beinpresse
+18:25: letzte Bewegung 6,8 s, Form 0,15 → 11 statt 12).
+Geprüft und verworfen: Stillstand (|v| < 0,03–0,08 m/s länger als 0,25–0,6 s) aus der Form
+herausnehmen. Ergebnis 82–93 statt 97 von 125: gerade die Pausen machen Einstieg und Ablassen
+erkennbar. Ideen für später: Übungen, die oben beginnen, ohne Einstellung erkennen (wo der Stapel
+vor den Reps ruht) und dann von oberem zu oberem Umkehrpunkt ausschneiden; oder pro Übung lernen,
+wie Anfang und Ende aussehen.
+
+Nachtrag 17.11., zweiter Versuch: **Schnittart pro Satz selbst erkennen (oben- oder unten-Start)**,
+auf Wunsch von Philipp statt "pro Übung lernen" (das will er nicht). Umgesetzt im Nachspielen: jeder
+Satz läuft zweimal, einmal wie bisher (unten → unten) und einmal gespiegelt (oben → oben, also
+"runter, dann hoch" ist eine Rep). Ergebnisse über alle 125 Sätze:
+- gespiegelt allein: viel schlechter; auch die Beinpresse wird gespiegelt nicht besser (Test_6:
+  13/12/12/17 statt echt 12/12/12/15), weil vor dem ersten Ablassen und beim Ablassen am Ende
+  zusätzliche kleine Runter-hoch-Bewegungen liegen.
+- Obergrenze, wenn man pro Satz immer die richtige Schnittart wüsste: 106 statt 97. Die Gewinne
+  liegen aber fast alle bei Übungen, die unten beginnen (Rudern, Latzug, Scott-Curl, Wadenheben):
+  dort ist es Zufall, nicht die Startposition.
+- Erkennen, wo der Stapel vor den Reps ruht: die Ruhephasen sind im Signal nicht sauber "oben"
+  oder "unten" zuzuordnen (das Halten mit 85 kg ist nicht still genug, der Weg driftet beim Halten).
+- Wahl "die Schnittart, bei der weniger Randbewegungen wegfallen": 87 bzw. 95 statt 97. Verworfen.
+Fazit: die Startposition erklärt nur die zwei Beinpresse-Fehler vom 13.11. (je 11 statt 12, letzte
+Rep mit Halten oben). Nicht übernommen.
+
+Nachtrag 17.11., dritter Versuch (Philipps Idee: Muster "oben → oben" erkennen und im Profil merken):
+- Echter Weg zum Anschauen (nur offline, ganzer Satz): Geschwindigkeit an Umkehrpunkten (Nulldurchgänge
+  ohne Zeitversatz) und beim Halten auf 0 setzen, Ruhe = 0, Stapel nie unter 0. Damit sind Herausheben,
+  Halten, Reps und Ablassen erkennbar; Höhe nur auf einige cm, beim langen Halten unsicher.
+- Richtung aus der eingetragenen Zahl lernen (beide Schnitte zählen, der passende bekommt eine Stimme):
+  94 statt 97 (Profil pro Tag), 100 statt 101 (Profil über Tage). Der oben-Schnitt trifft bei anderen
+  Übungen zufällig und stellt sie um; bei der Beinpresse hat er eigene Randfehler.
+- Richtung aus dem Weg erkennen (steht der Stapel vor den Reps oben gehalten?): auch Brustpresse,
+  Schrägbank, Scott-Curl, Trizeps, Schulterdrücken halten den Stapel vor den Reps oben. Ob das Halten
+  auf Höhe des Rep-Hochpunkts (Beinpresse) oder des Rep-Tiefpunkts (Pressen) liegt, trennt der Weg
+  nicht (beide 35–65 %): beim Halten driftet er ohne Umkehrpunkt.
+- Nebenfund zu Philipps Einwand (18:21, Form 0,75 sieht falsch aus): die Form vergleicht nur den
+  gestreckten, normierten Verlauf, Dauer und Grösse fallen heraus. Regel "am Anfang fällt auch eine
+  Bewegung weg, die länger als 1,8 Rep-Dauern braucht" (EDGE_DUR): 99 statt 97 (behebt Scott-Curl ×2,
+  Rudern breit, Brustpresse: Einstieg mitgezählt; neu falsch: Preacher 15.33, Schulterdrücken 7/15.58,
+  langsame erste echte Rep). 1,5–2,2 gleich gut (98–99). Kandidat, noch nicht übernommen.
+- Form ohne Normierung (Geschwindigkeit in m/s gegen den Mittelwert der mittleren Reps, 1 = gleich,
+  0 = so weit weg wie Stillstand): 86–96 statt 97 (Schwellen Anfang 0,3–0,7, Ende 0,3 bis −1,5).
+  Grund: die letzten Reps zum Versagen werden langsamer und fallen ohne Normierung heraus; das Ende
+  muss so nachsichtig werden, dass es nichts mehr prüft. Die Normierung bleibt; ihre Schwäche (Dauer
+  fällt heraus) deckt besser die Dauer-Regel EDGE_DUR ab.
+- Weg statt Geschwindigkeit vergleichen (Form aufintegriert): normiert 93–95, ohne Normierung 84–93
+  statt 97. Der Weg ist glatter als die Geschwindigkeit; Unterschiede verschwinden eher.
+- Vorlage schieben statt fest schneiden (Philipps "Faltung"): Vorlage = mittlere Geschwindigkeit der
+  mittleren Reps in echter Zeit (nicht gestreckt), über den ganzen Satz geschoben; jede Bewegung bekommt
+  die beste Übereinstimmung in ihrer Nähe, Stärke der Bewegung muss passen (Faktor 0,75–1,4).
+  Statt der Form: 84–96 statt 97 (±1 bis 119). Zusätzlich zur Form: 93–95. Ohne Stärke-Prüfung 85.
+  Die Richtung (oben/unten) zeigt das Schieben nicht: in der Satzmitte passt eine periodische Vorlage
+  bei jeder Verschiebung, am Rand stört das Halten bei beiden Richtungen.
+- Geschwindigkeit UND Weg zusammen als Wertung (Philipp): Weg-Vorlage aus der Geschwindigkeits-Vorlage
+  aufsummiert (kein zusätzlicher Speicher), Wertung = Mittel oder Minimum aus Geschwindigkeits-Form,
+  Weg-Form und/oder Weg in cm. Ergebnis 91–98 statt 97; das beste (Minimum aus beiden Formen, Anfang
+  0,75) nur bei genau dieser Schwelle (0,72: 97, 0,78: 96), mit der Dauer-Regel 98 statt 99 mit der
+  Dauer-Regel allein. Der Weg bringt keine neue Information: er ist die aufsummierte Geschwindigkeit,
+  und seine Grösse prüft schon das Hub-Band. Nicht übernommen.
+- Gemeinsame Randprüfung (Merkmale Form, Dauer, Hub, Takt, Ruhe davor, hoch≠runter; Gewichte gelernt,
+  keine zusätzlichen Formen gespeichert). Heutige Regeln exakt nachgebaut (97). Auf allen Tagen
+  gelernt: 99 (es lernt nur ein Dauer-Gewicht). Ehrlich geprüft (jeweils ein Tag ausgelassen, auf ihm
+  getestet): 92–94 statt 97. Die Gewichte, die auf sechs Tagen helfen, schaden am siebten.
+  Auch die feste Dauer-Regel ist pro Tag gemischt: +1/+1/+3 (02.11., 08.11., 12.11.), −1/−1/−1
+  (31.10., 13.11., 17.11.), ±1 123 statt 124. Fazit: mit diesen Merkmalen und 125 Sätzen ist nichts
+  verlässlich besser als heute. Zähler bleibt; mehr Daten (auch anderer Personen) abwarten.
+- Philipps Blick auf Scott-Curl 16:44, Bewegung 1 (Einstieg: Geschwindigkeit erst flach, dann ein
+  Buckel, gezählt mit Form 0,82): grösste Abweichung von der Vorlage an irgendeiner Stelle gemessen
+  (statt Korrelation über alles). Einstieg Scott-Curl 1,2; echte erste Rep Preacher 15:33 (gleiche
+  Maschine) 1,5; mittlere Reps aller Sätze: Hälfte unter 0,32, 90 % unter 0,81, 99 % unter 1,57.
+  Die echte schwere erste Rep weicht stärker ab als der Einstieg: auch dieses Mass trennt sie nicht.
+  Philipp: ±1 ist bei schweren Sätzen ohnehin die Genauigkeit des eigenen Mitzählens.
+
+## 02.12.: neue Daten (Test_8: 24., 25., 30.11.; Test_9: 01.12.)
+
+Am Handy 57/69 exakt (83 %), 67/69 ±1. replay.mjs sortiert jetzt nach Datum und Uhrzeit und setzt das
+Profil pro Tag zurück (Test_8 enthält drei Tage). Gesamt 153/194 exakt, 190/194 ±1.
+Befunde (Grafik: docs/rep-sensor/data/test8.html, Werkzeug docs/rep-sensor/data/tools/):
+- Dropsatz Trizeps 30.11. 16:43: 10 Reps, ~5 s Pause, 20 Reps in einer Aufnahme; gezählt 30, die
+  Bewegungen stimmen, aber es sind zwei Sätze. Braucht eine Satz-Trennung (Pause unten → Drop-Zeile).
+- Scott-Curl 30.11. 16:48: Herausheben mit Halt in der Mitte (Weg hoch, sackt ab, wieder hoch) als zwei
+  Bewegungen mit Form 0,88/0,81 gezählt (+2). Die normierte Form sieht den Halt nicht.
+- Brustpresse 30.11. 16:25: letzte Bewegung 22 statt 30 cm (halbe Rep) gezählt (+1).
+- Schulterdrücken: Herausheben 34–65 cm gegen 48 cm Reps liegt im Band 60–140 % und zählt live mit.
+- Seitheben 24.11. 15:03: Band aus dem Profil des 45-kg-Satzes (kleinerer Weg) wirft 6 normale Reps
+  raus (9 statt 15); am Handy mit anderem Profil richtig.
+- Engeres Band nach Physik (75–130 % bzw. 80–125 %): 144 bzw. 129 statt 153. Der Live-Weg (mit
+  Zurückziehen) misst die Höhe zu ungenau, echte Reps landen bei 70–80 %. Ehrlich nach Physik zählen
+  braucht zuerst eine bessere Höhenmessung (nachträglicher Weg über den ganzen Satz).

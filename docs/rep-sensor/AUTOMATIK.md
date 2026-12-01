@@ -15,7 +15,7 @@ der Stopp darf trotzdem nach wenigen Sekunden kommen.
 | Regel | Wert | Warum |
 |---|---|---|
 | Messen erst ab | 70 % der Pause (`REST_SHARE`) | Philipp: in den ersten 70 % wird nicht gemessen; wer früher anfängt, tippt Start. Kein Pausen-Timer (aus oder abgelaufen) = sofort messen. |
-| Satz "vorläufig fertig" | Stapel ruhig ≥ 3 s nach einer Rep, bei langsamen Reps eine Rep-Dauer (`STOP_S`) | wie der Auto-Stopp im Knopf-Modus; real ~4–5 s nach der letzten Rep, Philipp: "4 s sind ok, man lässt sich Zeit beim Aufstehen" |
+| Satz "vorläufig fertig" | Stapel ruhig ≥ 2,5 s nach einer Rep, bei langsamen Reps eine Rep-Dauer (`STOP_S`) | real ~4 s nach der letzten Rep. 08.11.: von 3 auf 2,5 s (Philipp: "eine halbe bis eine Sekunde schneller"); sicher, weil eine späte Rep in den 12 s danach noch dazukommt. Im Knopf-Modus bleibt es bei 3 s |
 | Danach weiter messen | 12 s (`GRACE_S`) | eine späte Rep korrigiert die Zahl im Satz |
 | Satz endgültig zu | nach 12 s ohne neue Bewegung, oder Handy hochgenommen, oder Satz abgehakt / RIR gewählt, oder "Fertig" | erst dann wird die Aufnahme gespeichert |
 | Handy hochgenommen **vor** der ersten Rep | einfach neu anfangen, weiter messen | Handy in der Hand = nicht messen; z. B. kurz aufs Handy schauen in der Pause |

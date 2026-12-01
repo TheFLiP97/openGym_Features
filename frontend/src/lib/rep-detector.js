@@ -232,7 +232,7 @@ export class RepDetector {
 
   // Typical time per rep: the learned one, or of this set so far (0 before two reps).
   typicalGap() {
-    if (this.profile?.gap > 0) return this.profile.gap
+    if (this.fits()?.gap > 0) return this.profile.gap
     const t = this.repTimes
     return t.length > 1 ? median(t.slice(1).map((x, i) => x - t[i])) : 0
   }
@@ -241,13 +241,24 @@ export class RepDetector {
   // the resting position, not from the bottom of a previous rep, and reads short going up).
   full(c) { return Math.max(c.lift, c.down || 0) }
 
+  // The profile, unless this set plainly moves the stack differently: the typical lift of its
+  // movements outside the profile's band (another machine, the phone on another stack, a set
+  // learned wrong). Then this set is counted on its own, as a first set is, instead of every
+  // rep falling out of a band that does not fit it. Trusted until three movements are in.
+  fits() {
+    if (!this.profile || this.cands.length < 3) return this.profile
+    const own = median(this.cands.map(c => this.full(c)))
+    const r = own / this.profile.lift
+    return r >= this.p.BAND[0] && r <= this.p.BAND[1] ? this.profile : null
+  }
+
   inBand(c, lift) { return this.full(c) >= this.p.BAND[0] * lift && this.full(c) <= this.p.BAND[1] * lift }
 
   // 6. Live: with a profile, every movement in its band; without, the typical lift of this set
   // decides, and the start is dropped while it does not keep the rhythm.
   liveKept() {
     const p = this.p
-    if (this.profile) return this.cands.filter(c => this.inBand(c, this.profile.lift))
+    if (this.fits()) return this.cands.filter(c => this.inBand(c, this.profile.lift))
     const big = this.cands.filter(c => this.full(c) >= 0.5 * Math.max(...this.cands.map(x => this.full(x))))
     const lift = median(big.map(c => this.full(c)))
     const c = this.cands.filter(x => this.inBand(x, lift))
@@ -306,9 +317,10 @@ export class RepDetector {
     for (const x of c) Object.assign(x, this.shapeOf(x))
     // reference: the profile's, or the middle of this set (not its first two and last movement)
     const mid = c.length >= 5 ? c.slice(2, -1) : c
-    const ref = this.profile?.shape?.length === p.SHAPE_N ? this.profile.shape
+    const prof = this.fits()
+    const ref = prof?.shape?.length === p.SHAPE_N ? prof.shape
       : standardize(Array.from({ length: p.SHAPE_N }, (_, k) => mid.reduce((s, x) => s + x.shape[k], 0) / mid.length))
-    const lift = this.profile ? this.profile.lift : median(mid.map(x => this.full(x)))
+    const lift = prof ? prof.lift : median(mid.map(x => this.full(x)))
     for (const x of c) x.match = similarity(x.shape, ref)
     let a = 0, b = c.length
     // (a movement outside the band is dropped at the start too, else a small preload would

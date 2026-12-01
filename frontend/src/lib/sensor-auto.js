@@ -12,7 +12,8 @@
 
 export const AUTO = {
   REST_SHARE: 0.7,   // listening starts once this share of the rest timer has run
-  STOP_S: 3,         // still this long after a rep: the count goes in (or one rep's time if longer)
+  STOP_S: 2.5,       // still this long after a rep: the count goes in (or one rep's time if longer);
+                     // shorter than the button mode's 3 s, since a late rep is still added (GRACE_S)
   GRACE_S: 12,       // and listening goes on this long after that, for a late rep
 }
 
